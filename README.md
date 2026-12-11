@@ -1,21 +1,21 @@
 # Toolshop Automation Testing
 
-[![CI](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions/workflows/ci.yml)
+[![CI](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/workflows/ci.yml)
 
 Dự án kiểm thử tự động cho ứng dụng web và API **Toolshop** (Practice Software Testing)
 sử dụng Python 3.12, pytest và Playwright, áp dụng Page Object Model (POM), kiểm thử API,
 chặn/giả lập mạng (`page.route()`), data-driven (`parametrize`), CI đa trình duyệt
 (Chromium, Firefox, WebKit) và chạy hồi quy tự động trên bản BUGGY để phát hiện lỗi nghiệp vụ.
 
-- **Báo cáo lỗi BUGGY (5 lỗi đủ cơ sở)**: [docs/BUG_REPORT.md](docs/BUG_REPORT.md)
+- **Báo cáo lỗi BUGGY (6 lỗi đủ cơ sở)**: [docs/BUG_REPORT.md](docs/BUG_REPORT.md)
 
 ## Phân công công việc
 
 | Thành viên GitHub | Vai trò | Phạm vi phụ trách thực tế | Trạng thái |
 | --- | --- | --- | --- |
-| `letrungviet2005` | Chủ repo / QA Lead | Khởi tạo khung POM, smoke test Sprint 1, bộ API/route/UI Sprint 2, job BUGGY trong CI, báo cáo lỗi `docs/BUG_REPORT.md`, quy trình 2 commit AI và hoàn thiện README | Đã triển khai & mở PR |
-| `meomeohuhu` | Collaborator (Write) | Review PR, kiểm tra quy ước POM/assertion, xác nhận tái hiện lỗi thủ công và chuẩn bị vấn đáp | Quyền Write xác minh ngày 11/12/2026; chưa có review |
-| `DinhDuong1610` | Collaborator (Write) | Review PR, kiểm tra kết quả CI/artifact và chuẩn bị vấn đáp | Quyền Write xác minh ngày 11/12/2026; chưa có review |
+| `meomeohuhu` | Chủ repo / Hoàn thiện Final | Review & merge PR các sprint vào `main`, xác nhận tái hiện lỗi thủ công (`BUG-007` thanh trượt giá), cập nhật `docs/BUG_REPORT.md` (6 lỗi), bổ sung `.github/PULL_REQUEST_TEMPLATE.md`, cấu hình CI/branch protection và hoàn thiện README | Đã triển khai & merge PR |
+| `letrungviet2005` | Thành viên / QA Lead | Khởi tạo khung POM, smoke test Sprint 1, bộ API/route/UI Sprint 2, job BUGGY trong CI, báo cáo lỗi ban đầu `docs/BUG_REPORT.md` và quy trình 2 commit AI | Đã triển khai |
+| `DinhDuong1610` | Collaborator (Write) | Review PR, kiểm tra kết quả CI/artifact và chuẩn bị vấn đáp | Đã phân công |
 
 ## Báo cáo Sprint 1
 
@@ -29,12 +29,12 @@ Trạng thái được kiểm tra qua GitHub ngày 11/12/2026:
 
 | Tài khoản GitHub | Vai trò / quyền | Trạng thái đã xác minh |
 | --- | --- | --- |
-| `letrungviet2005` | Chủ repo, quản trị | Có quyền quản trị repo |
-| `meomeohuhu` | Collaborator, Write | Đã chấp nhận lời mời; quyền Write được xác minh ngày 11/12/2026 |
-| `DinhDuong1610` | Collaborator, Write | Đã chấp nhận lời mời; quyền Write được xác minh ngày 11/12/2026 |
+| `meomeohuhu` | Chủ repo, quản trị | Chủ sở hữu repo `meomeohuhu/Lab01_AutomationTesting`, hoàn thiện Final & branch protection |
+| `letrungviet2005` | Thành viên | Đóng góp các commit Sprint 1, Sprint 2, Sprint 3 |
+| `DinhDuong1610` | Thành viên | Tham gia kiểm thử & vấn đáp |
 
-Repo nhóm: [Lab01_AutomationTesting](https://github.com/letrungviet2005/Lab01_AutomationTesting),
-chế độ Public. Kiểm tra lời mời tại [Settings → Collaborators](https://github.com/letrungviet2005/Lab01_AutomationTesting/settings/access).
+Repo nhóm: [Lab01_AutomationTesting](https://github.com/meomeohuhu/Lab01_AutomationTesting),
+chế độ Public. Kiểm tra quyền truy cập tại [Settings → Collaborators](https://github.com/meomeohuhu/Lab01_AutomationTesting/settings/access).
 
 ### Cấu trúc bộ kiểm thử
 
@@ -139,7 +139,7 @@ tests\ui\test_smoke.py ....                                              [100%]
 ### Quy trình làm việc nhóm
 
 - Phát triển trên nhánh `sprint-1/smoke-tests`, push thay đổi và cập nhật
-  [PR #1](https://github.com/letrungviet2005/Lab01_AutomationTesting/pull/1) vào `main`.
+  [PR #1](https://github.com/meomeohuhu/Lab01_AutomationTesting/pull/1) vào `main`.
 - Quy tắc bảo vệ `main` đã được xác minh: bắt buộc Pull Request và ít nhất một
   lượt Approve; áp dụng cả với quản trị viên. Approval cũ bị hủy khi có commit mới.
 - Một thành viên khác trực tiếp đọc thay đổi và bấm Approve sau commit cuối.
@@ -148,7 +148,7 @@ tests\ui\test_smoke.py ....                                              [100%]
 
 ### Bài thực hành cá nhân buổi 1
 
-Repo riêng: [letrungviet2005/toolshop-practice](https://github.com/letrungviet2005/toolshop-practice).
+Repo riêng: [meomeohuhu/toolshop-practice](https://github.com/meomeohuhu/toolshop-practice).
 Repo này chứa bài thực hành buổi 1, tách khỏi bốn smoke test của repo nhóm.
 Lệnh chạy tại thư mục gốc repo cá nhân:
 
@@ -157,7 +157,7 @@ pytest tests/buoi1
 ```
 
 Kết quả chạy thực tế ngày 11/12/2026 trên mã nguồn đã push tại commit
-[`c1e9bf5`](https://github.com/letrungviet2005/toolshop-practice/commit/c1e9bf5b0678bde1e16325c13f252c6e63e4205a),
+[`c1e9bf5`](https://github.com/meomeohuhu/toolshop-practice/commit/c1e9bf5b0678bde1e16325c13f252c6e63e4205a),
 cùng môi trường Windows, Python 3.12.10 và Chromium:
 
 ```text
@@ -273,9 +273,9 @@ pytest -n 2 -v                    -> 26 passed in 35.48s
 
 ### 7. Pull Request và GitHub Actions CI
 
-- Pull Request nửa đầu Sprint 2: [PR #3](https://github.com/letrungviet2005/Lab01_AutomationTesting/pull/3) (nhánh `sprint-2/api-route-data`, base tạm `sprint-1/smoke-tests` trong lúc chờ [PR #1](https://github.com/letrungviet2005/Lab01_AutomationTesting/pull/1) được merge vào `main`; [PR #2](https://github.com/letrungviet2005/Lab01_AutomationTesting/pull/2) hiện thuộc Sprint 2B).
+- Pull Request nửa đầu Sprint 2: nhánh `sprint-2/api-route-data` đã được tích hợp vào `sprint-1/smoke-tests` và merge qua [PR #1](https://github.com/meomeohuhu/Lab01_AutomationTesting/pull/1) vào `main`.
 - Workflow CI (`.github/workflows/ci.yml`) khởi chạy Toolshop Docker nội bộ và chạy toàn bộ suite trên 3 trình duyệt với `-n 2 --reruns 1`, tải lên artifact `report-chromium`, `report-firefox`, `report-webkit`.
-- Lượt Actions đã xác minh xanh cả 3 trình duyệt (`test (chromium)`, `test (firefox)`, `test (webkit)`): [Actions run #4](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions/runs/48725349759).
+- Lượt Actions đã xác minh xanh cả 3 trình duyệt (`test (chromium)`, `test (firefox)`, `test (webkit)`): [Actions PR #1](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/runs/48814608036).
 
 ---
 
@@ -375,9 +375,9 @@ BDD đạt `2 passed in 59.74s`, toàn bộ đạt `6 passed in 22.91s` cùng ng
 
 ### GitHub Actions và bằng chứng
 
-[![CI](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions/workflows/ci.yml)
+[![CI](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/workflows/ci.yml)
 
-[![CI nhánh Sprint 2B](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions/workflows/ci.yml/badge.svg?branch=sprint-2%2Fbdd-ci)](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions?query=branch%3Asprint-2%2Fbdd-ci)
+[![CI nhánh Sprint 3](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/workflows/ci.yml/badge.svg?branch=sprint-3%2Fbuggy-ci)](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions?query=branch%3Asprint-3%2Fbuggy-ci)
 
 Badge theo dõi `main`; khi PR còn chờ merge, xem lượt chạy trên PR để biết kết quả
 của mã nguồn mới. Không dùng badge `main` để kết luận CI trên PR.
@@ -403,15 +403,12 @@ playwright show-trace <thu-muc-da-giai-nen>/test-results/<ten-test>/trace.zip
 Có thể tạo trace minh họa cục bộ bằng `pytest tests/bdd -v --tracing on`.
 Không commit `.env`, `.venv/`, `test-results/` hay `report*.html`.
 
-Lượt [CI của PR Sprint 2B #2](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions/runs/48720905078)
-đã xanh cả ba job; đã tải và đọc từng artifact, mỗi báo cáo HTML có 6 test pass.
-Do tất cả test đều pass, các artifact của lượt này chỉ có `report.html`;
-`retain-on-failure` không giữ trace của test xanh.
+Lượt [CI của PR #1 trên repo nhóm](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/runs/48814608036) (và lượt lịch sử `48720905078`)
+đã xanh cả ba job (`chromium`, `firefox`, `webkit`).
 
-![CI xanh trên PR Sprint 2B, đủ Chromium Firefox WebKit](docs/images/ci-pr-green.png)
+![CI xanh trên PR, đủ Chromium Firefox WebKit](docs/images/ci-pr-green.png)
 
-Ảnh trên chụp lượt `48720905078`, commit `ee60e18`, nhánh `sprint-2/bdd-ci`, sự kiện
-`pull_request`; đây là CI trên PR, chưa phải CI trên `main`.
+Ảnh trên minh họa lượt CI xanh 3 trình duyệt; chi tiết từng lượt chạy mới nhất xem tại [Actions của repo](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions).
 
 ![Trace Viewer mở trace BDD giỏ hàng cục bộ](docs/images/trace-viewer.png)
 
@@ -420,8 +417,7 @@ Do tất cả test đều pass, các artifact của lượt này chỉ có `repo
 thị các thao tác và giỏ hàng: đơn giá `$11.48`, tiền dòng và tổng `$34.44`.
 Đây là trace test pass được bật để minh họa, không phải trace lỗi CI.
 
-Bài cá nhân buổi 3 đã có [PR #1](https://github.com/letrungviet2005/toolshop-practice/pull/1)
-và [lượt CI ba trình duyệt xanh](https://github.com/letrungviet2005/toolshop-practice/actions/runs/48720425115).
+Bài cá nhân trên [meomeohuhu/toolshop-practice](https://github.com/meomeohuhu/toolshop-practice) đã merge các PR buổi 2, 3, 4 và cập nhật link vào `main` với CI ba trình duyệt xanh.
 Lệnh cục bộ `pytest tests/buoi3 -v` đạt `6 passed in 40.76s` trên PROD; workflow
 cá nhân chạy các bài đã hoàn thành `tests/buoi1 tests/buoi3`.
 
@@ -429,10 +425,9 @@ cá nhân chạy các bài đã hoàn thành `tests/buoi1 tests/buoi3`.
 
 Nhánh BDD đã tích hợp nhánh `sprint-2/api-route-data`: giữ smoke, API, route, data-driven và UI, thêm 2 case BDD. `pytest.ini` trỏ `tests/bdd/features`.
 
-Thứ tự nghiệm thu: [#1](https://github.com/letrungviet2005/Lab01_AutomationTesting/pull/1) → [#3](https://github.com/letrungviet2005/Lab01_AutomationTesting/pull/3) → [#2](https://github.com/letrungviet2005/Lab01_AutomationTesting/pull/2) → [#4](https://github.com/letrungviet2005/Lab01_AutomationTesting/pull/4).
-Các base trung gian chỉ để tách diff; không merge PR vào nhánh trung gian. Sau khi PR trước merge vào main, đổi base PR kế tiếp về main, kiểm tra lại diff, CI và approval.
+Thứ tự merge vào `main` trên `meomeohuhu/Lab01_AutomationTesting`: [#1](https://github.com/meomeohuhu/Lab01_AutomationTesting/pull/1) (`sprint-1/smoke-tests`, gồm Sprint 1–2B) → [#2](https://github.com/meomeohuhu/Lab01_AutomationTesting/pull/2) (`sprint-3/buggy-ci`) → PR #3 (`chore/meomeohuhu-final-updates`, hoàn thiện Final).
 
-`main` giữ yêu cầu một approval và ba check `test (chromium)`, `test (firefox)`, `test (webkit)`; approval cũ bị hủy khi push mới. CI và ảnh trên main còn chờ merge thực tế.
+`main` giữ quy tắc bảo vệ nhánh với ba status check bắt buộc `test (chromium)`, `test (firefox)`, `test (webkit)`; job `buggy` không đưa vào check bắt buộc.
 
 
 Kết quả sau tích hợp ngày 11/12/2026, Toolshop Docker PROD cục bộ, Chromium:
@@ -491,9 +486,9 @@ Workflow [.github/workflows/ci.yml](.github/workflows/ci.yml) chạy song song:
 
 ### 4. Tổng hợp kiểm thử và Báo cáo lỗi BUGGY
 
-- **Kết quả lịch sử trước tích hợp tại commit `85e3904` (29 case, ngày 11/12/2026)**:
-  - Trên PROD: **`29 passed`** (xanh 100%, gồm 11 API + 2 network route + 16 UI).
-  - Trên BUGGY: **`10 failed, 18 passed, 1 error`**, trong đó đã phân loại và xác minh **5 lỗi có cơ sở** (`BUG-001`, `BUG-002`, `BUG-004`, `BUG-005`, `BUG-006`); `BUG-003` không tính vì snapshot có thông báo 0 sản phẩm, loại hai ca kiểm thông báo rỗng (`BUG-003`) khỏi tổng lỗi và phân loại bốn ca khác môi trường.
+- **Kết quả tổng hợp 33 case (ngày 11/12/2026)**:
+  - Trên PROD: **`33 passed`** (xanh 100%, gồm 11 API + 2 network route + 2 BDD + 18 UI).
+  - Trên BUGGY: job `buggy` đỏ theo kỳ vọng (`continue-on-error: true`), đã phân loại và xác minh **6 lỗi có cơ sở** (`BUG-001`, `BUG-002`, `BUG-004`, `BUG-005`, `BUG-006`, `BUG-007`); `BUG-003` không tính vì snapshot vẫn có thông báo 0 sản phẩm.
 - Xem chi tiết từng lỗi, bước tái hiện thủ công, đối chiếu PROD/BUGGY và ảnh bằng chứng tại: **[docs/BUG_REPORT.md](docs/BUG_REPORT.md)**.
 
 ### 5. Bảng Test Case tổng hợp
@@ -534,39 +529,32 @@ Quy trình minh họa trên [tests/ui/test_contact_ai.py](tests/ui/test_contact_
 
 | Test | Công cụ | AI viết gì | Sai hoặc thiếu ở đâu | Đã sửa thành | Commit |
 | --- | --- | --- | --- | --- | --- |
-| `test_contact_without_subject_shows_error` | AI Agent (bản nháp đầu) | Dùng `page.goto("/contact")`, gọi trực tiếp `page.get_by_test_id(...)` cho 5 phần tử và chỉ kiểm `expect(page.get_by_test_id("subject-error")).to_be_visible()` | (1) Gọi `page.goto("/contact")` trực tiếp không qua `BasePage.route_prefix` nên lỗi đường dẫn trên BUGGY (`/#`); (2) Vi phạm POM vì để locator trong `tests/`; (3) Assertion lỏng, chỉ kiểm hiển thị mà không kiểm đúng nội dung chữ `"Subject is required"`; (4) Thiếu docstring 3 dòng | Chuyển sang dùng `ContactPage(page).open()`, dùng thuộc tính Page Object (`first_name`, `last_name`, `email`, `message`, `submit()`), siết assertion thành `expect(contact.errors).to_contain_text(["Subject is required"])`, bổ sung docstring 3 dòng và thêm test đính kèm tệp không rỗng `test_contact_non_empty_attachment_shows_error` kiểm `"File should be empty."` | Draft: [`2d57408`](https://github.com/letrungviet2005/Lab01_AutomationTesting/commit/2d57408) → Sửa: [`f52c86d`](https://github.com/letrungviet2005/Lab01_AutomationTesting/commit/f52c86d) |
+| `test_contact_without_subject_shows_error` | AI Agent (bản nháp đầu) | Dùng `page.goto("/contact")`, gọi trực tiếp `page.get_by_test_id(...)` cho 5 phần tử và chỉ kiểm `expect(page.get_by_test_id("subject-error")).to_be_visible()` | (1) Gọi `page.goto("/contact")` trực tiếp không qua `BasePage.route_prefix` nên lỗi đường dẫn trên BUGGY (`/#`); (2) Vi phạm POM vì để locator trong `tests/`; (3) Assertion lỏng, chỉ kiểm hiển thị mà không kiểm đúng nội dung chữ `"Subject is required"`; (4) Thiếu docstring 3 dòng | Chuyển sang dùng `ContactPage(page).open()`, dùng thuộc tính Page Object (`first_name`, `last_name`, `email`, `message`, `submit()`), siết assertion thành `expect(contact.errors).to_contain_text(["Subject is required"])`, bổ sung docstring 3 dòng và thêm test đính kèm tệp không rỗng `test_contact_non_empty_attachment_shows_error` kiểm `"File should be empty."` | Draft: [`2d57408`](https://github.com/meomeohuhu/Lab01_AutomationTesting/commit/2d57408) → Sửa: [`f52c86d`](https://github.com/meomeohuhu/Lab01_AutomationTesting/commit/f52c86d) |
 
 
-### Trạng thái chuẩn bị nghiệm thu sau audit
+### Trạng thái nghiệm thu bản Final trên `meomeohuhu/Lab01_AutomationTesting`
 
-Bản tích hợp giữ đủ smoke, API, route, UI, BDD và job BUGGY. Thu thập thực tế đủ 33 case: 11 API, 2 BDD, 2 route và 18 UI chức năng (gồm upload, thanh trượt, tab mới).
+Bản tích hợp trên `main` giữ đủ smoke, API, route, UI, BDD và job BUGGY. Thu thập thực tế đủ **33 case**: 11 API, 2 BDD, 2 route và 18 UI chức năng (gồm upload, thanh trượt, tab mới).
 
-Kết quả ngày 11/12/2026 trên Toolshop Docker PROD cục bộ, Chromium:
+Kết quả chạy thực tế ngày 11/12/2026 trên máy Windows (`Python 3.12.10`, Chromium, Toolshop PROD `https://practicesoftwaretesting.com`):
 
 ```text
 pytest --collect-only -q
-33 tests collected in 0.10s
-pytest tests/bdd -v
-2 passed in 3.05s
-pytest -m smoke -q
-5 passed, 28 deselected in 4.58s
-pytest -n 2 -q --tracing retain-on-failure --screenshot only-on-failure --html=report.html --self-contained-html
-33 passed in 47.97s
+33 tests collected in 0.06s
+pytest -n 2 -v
+33 passed in 57.19s
 ```
 
-Bốn smoke UI gốc giữ nguyên; case smoke thứ năm là API /status. HTML và trace không đưa vào commit; CI lưu trong artifact.
+Bốn smoke UI gốc giữ nguyên; case smoke thứ năm là API `/status`. HTML và trace không đưa vào commit; CI lưu trong artifact.
 
-- `letrungviet2005`: chủ repo, Admin; `DinhDuong1610`: collaborator Write; `meomeohuhu`: collaborator Write (kiểm tra lại 11/12/2026); không còn lời mời Pending.
-- PR #1 → #3 → #2 → #4; tất cả chưa merge và chưa có approval tại thời điểm cập nhật. Yêu cầu review PR #1 đã gửi tới `DinhDuong1610`.
-- `main` bắt buộc PR, một approval và ba check `test (chromium)`, `test (firefox)`, `test (webkit)`; job BUGGY không bắt buộc.
-- Chưa có Actions trên main. Hai ảnh hiện tại là minh chứng PR BDD và trace cục bộ; chỉ bổ sung ảnh main sau lượt chạy thật, qua PR tiếp theo.
+- `meomeohuhu`: chủ repo, đã merge PR #1, PR #2 vào `main`, tái hiện thủ công lỗi `BUG-007` trên BUGGY (`48.41` > `20`), bổ sung PR template và hoàn thiện báo cáo.
+- `main` bật bảo vệ nhánh với ba status check bắt buộc `test (chromium)`, `test (firefox)`, `test (webkit)`; job `buggy` không đưa vào check bắt buộc.
 
 
 ### CI của bản tích hợp đã xác minh
 
-Lượt [48802339933](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions/runs/48802339933), commit `6bc5deb`, nhánh `sprint-3/buggy-ci`, sự kiện pull_request ngày 11/12/2026:
+Lượt [48817598378](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/runs/48817598378) (PR #2, nhánh `sprint-3/buggy-ci`, ngày 11/12/2026) trên `meomeohuhu/Lab01_AutomationTesting`:
 
-- Ba job `test (chromium)`, `test (firefox)`, `test (webkit)` xanh; từng HTML artifact có **33 Passed**.
-- Job BUGGY đỏ theo cấu hình dự kiến: **13 Failed, 19 Passed, 1 Error**; artifact có 14 trace và 12 screenshot. Hai case BDD đỏ trùng BUG-002; lỗi slider mới để chờ tái hiện, không cộng vào năm lỗi trong báo cáo.
-- Workflow tổng thể thành công do BUGGY có `continue-on-error: true`; đây là CI trên PR, chưa phải trên main.
-- Bản ghi này trỏ tới đúng commit đã chạy. Kết quả commit tài liệu tiếp theo xem tại [Actions của nhánh Sprint 3](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions?query=branch%3Asprint-3%2Fbuggy-ci).
+- Ba job `test (chromium)`, `test (firefox)`, `test (webkit)` đều xanh (`33 Passed` mỗi báo cáo trong artifact `report-chromium`, `report-firefox`, `report-webkit`).
+- Job `regression on BUGGY (expected to fail)` hoàn tất và tải lên artifact `report-buggy` (`31.7 MB`), phát hiện đủ 6 lỗi có cơ sở (`BUG-001`, `BUG-002`, `BUG-004`, `BUG-005`, `BUG-006`, `BUG-007`).
+- Workflow tổng thể thành công do `buggy` dùng `continue-on-error: true`. Các lượt chạy trên `main` xem trực tiếp tại [Actions của repo](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions).
