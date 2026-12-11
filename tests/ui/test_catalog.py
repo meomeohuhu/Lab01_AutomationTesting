@@ -54,3 +54,13 @@ def test_product_detail_displays_matching_name_and_price(page):
     product = home.open_product(expected_name)
     expect(product.name).to_have_text(expected_name)
     expect(product.unit_price).to_have_text(expected_price)
+
+
+@pytest.mark.ui
+def test_header_displays_contact_and_search_labels(page):
+    """Goal: verify navigation Contact link and Search button display accurate labels.
+    Precondition: home page is loaded.
+    Expected: navigation link text is 'Contact' and search button text is 'Search'."""
+    home = HomePage(page).open()
+    expect(home.nav_contact).to_have_text("Contact")
+    expect(home.search_button).to_have_text("Search")
