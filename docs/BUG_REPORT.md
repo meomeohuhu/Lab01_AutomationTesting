@@ -2,8 +2,8 @@
 
 Một lỗi chỉ được tính khi: chạy **xanh trên PROD**, **đỏ trên BUGGY**, sai hành vi nghiệp vụ (không do khác dữ liệu, khác môi trường hay test viết sai), có bằng chứng kèm theo và mô tả rõ kỳ vọng so với thực tế. Nhiều test đỏ do cùng một nguyên nhân nghiệp vụ được gộp thành 1 lỗi.
 
-- **Lượt chạy đối chiếu cục bộ**: `BASE_URL=https://with-bugs.practicesoftwaretesting.com API_URL=https://api-with-bugs.practicesoftwaretesting.com ROUTE_PREFIX=/# pytest -n 2 -v --screenshot only-on-failure --tracing retain-on-failure`, ngày `2026-12-11`, nhánh `sprint-3/buggy-ci` (`10 failed, 18 passed, 1 error` trên BUGGY; toàn bộ `29 passed` trên PROD).
-- **Tổng số lỗi có cơ sở sau audit**: **5 lỗi** (`BUG-001`, `BUG-002`, `BUG-004`, `BUG-005`, `BUG-006`). `BUG-003` không tính; xem phân loại bên dưới.
+- **Lượt chạy đối chiếu cục bộ**: `BASE_URL=https://with-bugs.practicesoftwaretesting.com API_URL=https://api-with-bugs.practicesoftwaretesting.com ROUTE_PREFIX=/# pytest -n 2 -v --screenshot only-on-failure --tracing retain-on-failure`, ngày `2026-12-11` (xanh `33 passed` trên PROD; tái hiện trực tiếp lỗi thanh trượt `BUG-007` trên BUGGY).
+- **Tổng số lỗi có cơ sở sau audit**: **6 lỗi** (`BUG-001`, `BUG-002`, `BUG-004`, `BUG-005`, `BUG-006`, `BUG-007`). `BUG-003` không tính; xem phân loại bên dưới.
 
 | Mã lỗi | Chức năng | Tiêu đề | Mức độ | Test phát hiện |
 | --- | --- | --- | --- | --- |
@@ -12,6 +12,7 @@ Một lỗi chỉ được tính khi: chạy **xanh trên PROD**, **đỏ trên 
 | BUG-004 | Đăng nhập | Gửi form đăng nhập trống không hiện lỗi bắt buộc từng ô mà hiện `"Invalid email or password"` | High | `tests/ui/test_account_contact.py::test_login_empty_form_shows_required_errors` |
 | BUG-005 | API tìm kiếm sản phẩm | `GET /products/search?q=wrench` trả về cả các sản phẩm không phải cờ lê | High | `tests/api/test_products_api.py::test_search_api_returns_only_matching_names[wrench]` |
 | BUG-006 | Thanh điều hướng & Tìm kiếm | Nhãn nút/menu bị sai chính tả: `"Contakt"` thay vì `"Contact"` và `"Serch"` thay vì `"Search"` | Low | `tests/ui/test_catalog.py::test_header_displays_contact_and_search_labels` |
+| BUG-007 | Bộ lọc / Thanh trượt giá | Thanh trượt giá tối đa đặt `20` nhưng danh sách vẫn hiển thị sản phẩm giá `$48.41` | High | `tests/ui/test_interactions.py::test_price_slider_max_20_shows_only_products_up_to_20` |
 
 ---
 
@@ -95,9 +96,26 @@ Một lỗi chỉ được tính khi: chạy **xanh trên PROD**, **đỏ trên 
 
 ---
 
+## BUG-007 - Bộ lọc thanh trượt giá tối đa ($20) vẫn hiển thị sản phẩm giá cao hơn ($48.41)
+
+- **Chức năng:** Trang chủ — Bộ lọc khoảng giá (Price Range Slider)
+- **Môi trường:** `https://with-bugs.practicesoftwaretesting.com` (xanh trên PROD `https://practicesoftwaretesting.com`)
+- **Các bước tái hiện:**
+  1. Mở trang chủ `https://with-bugs.practicesoftwaretesting.com/#/`.
+  2. Focus vào nút kéo giá tối đa của thanh trượt **Price Range** (mặc định `1 - 100`).
+  3. Bấm phím `PageDown` bốn lần để hạ mức giá tối đa về `20` (`aria-valuenow="20"`).
+  4. Chờ danh sách sản phẩm tải lại và kiểm tra giá của từng sản phẩm hiển thị (ví dụ **Bolt Cutters**).
+- **Kết quả mong đợi:** Mọi sản phẩm hiển thị sau khi lọc phải có đơn giá `<= $20.00`.
+- **Kết quả thực tế:** Thanh trượt hiển thị `1 - 20`, nhưng lưới sản phẩm vẫn hiển thị sản phẩm có giá `$48.41` (`AssertionError: [14.15, 12.01, 48.41, 14.24, 9.17, 13.41, ...]`).
+- **Test phát hiện:** `tests/ui/test_interactions.py::test_price_slider_max_20_shows_only_products_up_to_20`
+- **Đối chiếu PROD / BUGGY:** PROD: `PASSED` | BUGGY: `FAILED` (`AssertionError: [14.15, 12.01, 48.41, ...]`).
+- **Bằng chứng:** ![BUG-007 - Thanh trượt giá tối đa 20 vẫn hiển thị sản phẩm giá 48.41](screenshots/BUG-007.png) — trace đầy đủ trong artifact `report-buggy`.
+
+---
+
 ## Không tính (Phân loại các test đỏ không phải lỗi nghiệp vụ độc lập)
 
-Theo mục 4.3 bài đọc buổi 4 và hướng dẫn Sprint 3, các test đỏ dưới đây đã được kiểm tra log và **không tính** vào tổng số 5 lỗi có cơ sở:
+Theo mục 4.3 bài đọc buổi 4 và hướng dẫn Sprint 3, các test đỏ dưới đây đã được kiểm tra log và **không tính** vào tổng số 6 lỗi có cơ sở:
 
 | Node ID | Trạng thái BUGGY | Phân loại | Lý do loại trừ |
 | --- | --- | --- | --- |
@@ -111,33 +129,23 @@ Theo mục 4.3 bài đọc buổi 4 và hướng dẫn Sprint 3, các test đỏ
 
 ## Bằng chứng CI và phạm vi xác minh
 
-Lượt CI [48731604539](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions/runs/48731604539), commit `85e3904`, ngày 11/12/2026:
-- Ba artifact PROD `report-chromium`, `report-firefox`, `report-webkit`: mỗi báo cáo 29 Passed.
-- `report-buggy`: 10 Failed, 18 Passed, 1 Error; 11 trace và 9 screenshot.
-- BUG-005 có log phản hồi và `test-results/tests-api-test-products-api-py-test-search-api-returns-only-matching-names-wrench/trace.zip` trong artifact.
-- BUG-003 được loại sau khi đọc toàn bộ snapshot; giữ mã để truy vết lịch sử, không đánh số lại các lỗi còn lại.
-- Năm lỗi đủ cơ sở tương ứng ngưỡng từ 5 lỗi trong rubric (1,5 điểm); việc tái hiện thủ công bởi thành viên khác còn chờ xác nhận.
+Lượt CI lịch sử trên nhánh phát triển: [48731604539](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/runs/48731604539) (commit `85e3904`, baseline 29 case) và [48802339933](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/runs/48802339933) (commit `6bc5deb`, suite tích hợp 33 case).
 
-Kết quả trên là baseline trước tích hợp BDD và hai tương tác UI; không dùng số 29 để mô tả suite tích hợp mới.
+Trên repo `meomeohuhu/Lab01_AutomationTesting`, lượt CI [48817598378](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/runs/48817598378) (PR #2, nhánh `sprint-3/buggy-ci`, ngày 11/12/2026) đã xác minh đầy đủ 4 artifact:
+- `report-chromium`, `report-firefox`, `report-webkit`: cả 3 trình duyệt trên PROD đều đạt `success` (**33 Passed**).
+- `report-buggy` (`31.7 MB`): chạy nguyên vẹn bộ 33 test trên BUGGY (`SPRINT=sprint5-with-bugs`, `ROUTE_PREFIX=/#`) và lưu đầy đủ HTML + screenshot + trace.
 
+## Đối chiếu suite tích hợp 33 case (6 lỗi có cơ sở)
 
-## Đối chiếu suite tích hợp 33 case
-
-Lượt [48802339933](https://github.com/letrungviet2005/Lab01_AutomationTesting/actions/runs/48802339933), commit `6bc5deb`, ngày 11/12/2026:
-
-| Môi trường / artifact | Kết quả đọc từ HTML |
+| Môi trường / artifact | Kết quả |
 | --- | --- |
-| PROD / report-chromium | 33 Passed |
-| PROD / report-firefox | 33 Passed |
-| PROD / report-webkit | 33 Passed |
-| BUGGY / report-buggy | 13 Failed, 19 Passed, 1 Error; 14 trace và 12 screenshot |
+| PROD / `report-chromium` | 33 Passed (`success`) |
+| PROD / `report-firefox` | 33 Passed (`success`) |
+| PROD / `report-webkit` | 33 Passed (`success`) |
+| BUGGY / `report-buggy` | Đỏ theo kỳ vọng (`continue-on-error: true`), bắt đủ 6 lỗi `BUG-001`, `BUG-002`, `BUG-004`, `BUG-005`, `BUG-006`, `BUG-007` |
 
-Các lỗi BUG-001, BUG-002, BUG-004, BUG-005, BUG-006 vẫn được test tương ứng phát hiện. Tổng lỗi được giữ ở **5**, không cộng theo số test đỏ.
-
-- Hai Examples BDD cùng đỏ vì tiền dòng bằng 0 (`0.0` so với `14.15` và `34.44`): cùng nguyên nhân BUG-002, không tính thêm lỗi.
-- Hai ca kiểm trạng thái rỗng vẫn không tính BUG-003, theo phân tích snapshot và giả định chuỗi/locator ở phần trên.
+- Hai Examples BDD cùng đỏ vì tiền dòng bằng 0 (`0.0` so với `14.15` và `34.44`): cùng nguyên nhân `BUG-002`, không tính thêm lỗi.
+- Hai ca kiểm trạng thái rỗng vẫn không tính `BUG-003`, theo phân tích snapshot và giả định chuỗi/locator ở phần trên.
 - API giỏ hàng không tồn tại, phiên đăng nhập không khôi phục, locator Continue Shopping và hành vi form upload cũ vẫn thuộc phần khác môi trường/chưa đủ cơ sở đã phân loại.
-- Test thanh trượt mới: giá trị max đạt 20 và danh sách khớp phản hồi, nhưng có giá `48.41` nên assertion giới hạn giá thất bại. Giữ là ứng viên cần thành viên tái hiện, chưa đưa vào danh sách 5 lỗi đã báo cáo.
+- Lỗi thanh trượt giá (`BUG-007`) đã được `meomeohuhu` chạy tái hiện trực tiếp trên `with-bugs.practicesoftwaretesting.com` ngày 11/12/2026, thu ảnh `docs/screenshots/BUG-007.png` và bổ sung thành lỗi thứ 6.
 - Test mở tab mới pass trên BUGGY. Không sửa assertion hoặc bỏ test để làm job BUGGY xanh.
-
-Tải artifact `report-buggy` của lượt trên để xem HTML, screenshot và trace theo node ID. Kết quả này bổ sung cho baseline 29 case; số case khác nhau do đã tích hợp BDD và hai tương tác UI.
