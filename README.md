@@ -13,8 +13,8 @@ chặn/giả lập mạng (`page.route()`), data-driven (`parametrize`), CI đa 
 
 | Thành viên GitHub | Vai trò | Phạm vi phụ trách thực tế | Trạng thái |
 | --- | --- | --- | --- |
-| `meomeohuhu` | Chủ repo / Hoàn thiện Final | Review & merge PR các sprint vào `main`, xác nhận tái hiện lỗi thủ công (`BUG-007` thanh trượt giá), cập nhật `docs/BUG_REPORT.md` (6 lỗi), bổ sung `.github/PULL_REQUEST_TEMPLATE.md`, cấu hình CI/branch protection và hoàn thiện README | Đã triển khai & merge PR |
-| `letrungviet2005` | Thành viên / QA Lead | Khởi tạo khung POM, smoke test Sprint 1, bộ API/route/UI Sprint 2, job BUGGY trong CI, báo cáo lỗi ban đầu `docs/BUG_REPORT.md` và quy trình 2 commit AI | Đã triển khai |
+| `letrungviet2005` | Leader / QA Lead | Khởi tạo khung POM, smoke test Sprint 1, bộ API/route/UI Sprint 2, job BUGGY trong CI, báo cáo lỗi ban đầu `docs/BUG_REPORT.md` và quy trình 2 commit AI | Đã triển khai |
+| `meomeohuhu` | Thành viên / Hoàn thiện Final | Quản lý repo `meomeohuhu/Lab01_AutomationTesting`, review & merge PR các sprint vào `main`, xác nhận tái hiện lỗi thủ công (`BUG-007` thanh trượt giá), cập nhật `docs/BUG_REPORT.md` (6 lỗi), bổ sung `.github/PULL_REQUEST_TEMPLATE.md`, cấu hình CI/branch protection và hoàn thiện README | Đã triển khai & merge PR |
 | `DinhDuong1610` | Collaborator (Write) | Review PR, kiểm tra kết quả CI/artifact và chuẩn bị vấn đáp | Đã phân công |
 
 ## Báo cáo Sprint 1
@@ -29,8 +29,8 @@ Trạng thái được kiểm tra qua GitHub ngày 11/12/2026:
 
 | Tài khoản GitHub | Vai trò / quyền | Trạng thái đã xác minh |
 | --- | --- | --- |
-| `meomeohuhu` | Chủ repo, quản trị | Chủ sở hữu repo `meomeohuhu/Lab01_AutomationTesting`, hoàn thiện Final & branch protection |
-| `letrungviet2005` | Thành viên | Đóng góp các commit Sprint 1, Sprint 2, Sprint 3 |
+| `letrungviet2005` | Leader / QA Lead | Trưởng nhóm kỹ thuật, đóng góp chính các sprint 1, 2, 3 |
+| `meomeohuhu` | Thành viên / Quản trị repo | Quản lý repo `meomeohuhu/Lab01_AutomationTesting`, hoàn thiện Final & branch protection |
 | `DinhDuong1610` | Thành viên | Tham gia kiểm thử & vấn đáp |
 
 Repo nhóm: [Lab01_AutomationTesting](https://github.com/meomeohuhu/Lab01_AutomationTesting),
@@ -547,13 +547,13 @@ pytest -n 2 -v
 
 Bốn smoke UI gốc giữ nguyên; case smoke thứ năm là API `/status`. HTML và trace không đưa vào commit; CI lưu trong artifact.
 
-- `meomeohuhu`: chủ repo, đã merge PR #1, PR #2 vào `main`, tái hiện thủ công lỗi `BUG-007` trên BUGGY (`48.41` > `20`), bổ sung PR template và hoàn thiện báo cáo.
+- `letrungviet2005`: Leader / QA Lead phụ trách kiến trúc kiểm thử các Sprint 1–3; `meomeohuhu`: hoàn thiện bản Final trên `meomeohuhu/Lab01_AutomationTesting` (merge PR #1–#3, tái hiện thủ công `BUG-007` trên BUGGY với `$48.41` > `$20`, bổ sung PR template và báo cáo).
 - `main` bật bảo vệ nhánh với ba status check bắt buộc `test (chromium)`, `test (firefox)`, `test (webkit)`; job `buggy` không đưa vào check bắt buộc.
 
 
 ### CI của bản tích hợp đã xác minh
 
-Lượt [48817598378](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/runs/48817598378) (PR #2, nhánh `sprint-3/buggy-ci`, ngày 11/12/2026) trên `meomeohuhu/Lab01_AutomationTesting`:
+Lượt [48819560886](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/runs/48819560886) trên nhánh `main` (ngày 11/12/2026) và lượt [48817598378](https://github.com/meomeohuhu/Lab01_AutomationTesting/actions/runs/48817598378) (PR #2) trên `meomeohuhu/Lab01_AutomationTesting`:
 
 - Ba job `test (chromium)`, `test (firefox)`, `test (webkit)` đều xanh (`33 Passed` mỗi báo cáo trong artifact `report-chromium`, `report-firefox`, `report-webkit`).
 - Job `regression on BUGGY (expected to fail)` hoàn tất và tải lên artifact `report-buggy` (`31.7 MB`), phát hiện đủ 6 lỗi có cơ sở (`BUG-001`, `BUG-002`, `BUG-004`, `BUG-005`, `BUG-006`, `BUG-007`).
